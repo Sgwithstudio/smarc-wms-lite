@@ -20,7 +20,7 @@ Mỗi task giờ nằm trong 1 file riêng ở `docs/tasks/task-XX-slug.md`. Khi
 ---
 
 ## Phase 1 — Nền tảng
-- [ ] [Task 1: Setup Backend Skeleton + Database](./tasks/task-01-setup-backend-skeleton.md)
+- [x] [Task 1: Setup Backend Skeleton + Database](./tasks/task-01-setup-backend-skeleton.md)
 - [ ] [Task 2: API Auth (Login/Refresh/RBAC)](./tasks/task-02-api-auth.md)
 - [ ] [Task 3: Users Module (Admin CRUD)](./tasks/task-03-users-module.md)
 - [ ] [Task 4: Setup Frontend Skeleton + Auth UI](./tasks/task-04-frontend-skeleton-auth-ui.md)

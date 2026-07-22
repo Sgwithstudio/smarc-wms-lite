@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SALES
+  WAREHOUSE
+  ADMIN
+}
+
+enum OrderStatus {
+  NEW
+  SENT_TO_WAREHOUSE
+  PREPARING
+  READY_TO_SHIP
+  SHIPPING
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+enum DocumentType {
+  PACKING_LIST
+  INVOICE
+  DELIVERY_NOTE
+  CONTRACT
+  OTHER
+}
+
+model User {
+  id              String   @id @default(uuid())
+  full_name       String
+  email           String   @unique
+  password_hash   String
+  role            UserRole
+  is_active       Boolean  @default(true)
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  orders          Order[]              @relation("SalesOrders")
+  documents       OrderDocument[]
+  status_history  OrderStatusHistory[]
+  comments        OrderComment[]
+
+  @@map("users")
+}
+
+model Order {
+  id               String      @id @default(uuid())
+  order_code       String      @unique
+  customer_name    String
+  customer_contact String?
+  sales_id         String
+  status           OrderStatus @default(NEW)
+  shipping_address String?
+  note             String?
+  created_at       DateTime    @default(now())
+  updated_at       DateTime    @updatedAt
+
+  sales            User                 @relation("SalesOrders", fields: [sales_id], references: [id])
+  items            OrderItem[]
+  documents        OrderDocument[]
+  status_history   OrderStatusHistory[]
+  comments         OrderComment[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String  @id @default(uuid())
+  order_id    String
+  item_name   String
+  quantity    Decimal
+  unit        String?
+  note        String?
+
+  order       Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@map("order_items")
+}
+
+model OrderDocument {
+  id          String       @id @default(uuid())
+  order_id    String
+  doc_type    DocumentType
+  file_name   String
+  file_path   String
+  file_size   Int
+  mime_type   String
+  uploaded_by String
+  created_at  DateTime     @default(now())
+
+  order       Order        @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  uploader    User         @relation(fields: [uploaded_by], references: [id])
+
+  @@map("order_documents")
+}
+
+model OrderStatusHistory {
+  id          String      @id @default(uuid())
+  order_id    String
+  status      OrderStatus
+  note        String?
+  updated_by  String
+  created_at  DateTime    @default(now())
+
+  order       Order       @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  updater     User        @relation(fields: [updated_by], references: [id])
+
+  @@map("order_status_history")
+}
+
+model OrderComment {
+  id          String   @id @default(uuid())
+  order_id    String
+  user_id     String
+  content     String
+  created_at  DateTime @default(now())
+
+  order       Order    @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [user_id], references: [id])
+
+  @@map("order_comments")
+}
