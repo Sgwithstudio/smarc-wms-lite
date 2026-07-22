@@ -11,7 +11,8 @@ Hệ thống nội bộ giúp **Sales** báo đơn hàng cho **Kho vận**, lưu
 |---|---|
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Kiến trúc hệ thống, tech stack, DB schema, sơ đồ deploy |
 | [`docs/ROADMAP.md`](./docs/ROADMAP.md) | Các giai đoạn (phase) phát triển |
-| [`docs/TASKS.md`](./docs/TASKS.md) | Task chia nhỏ theo module, dạng checkbox — mỗi task chạy độc lập 1 session |
+| [`docs/TASKS.md`](./docs/TASKS.md) | Index task — mỗi task là 1 file riêng trong `docs/tasks/`, chạy độc lập 1 session |
+| [`docs/tasks/`](./docs/tasks/) | 24 file task chi tiết (checklist, tài liệu cần đọc, Definition of Done) |
 | [`docs/API_CONTRACTS.md`](./docs/API_CONTRACTS.md) | Chuẩn giao tiếp API giữa Frontend và Backend |
 | [`docs/GIT_WORKFLOW.md`](./docs/GIT_WORKFLOW.md) | Quy tắc nhánh git, commit convention |
 | [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) | Hướng dẫn deploy Docker + Cloudflare Tunnel trên Ubuntu |
